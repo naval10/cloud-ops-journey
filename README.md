@@ -1,14 +1,27 @@
-# Cloud Ops Journey
+# Cloud & DevOps Journey
 
-A hands-on learning log for my move into cloud operations. Everything here is built and broken on my own lab machines: notes, scripts, troubleshooting write-ups and progress.
+A hands-on learning log for my move into cloud operations and DevOps. Everything here is built and broken on my own lab machines: notes, scripts, troubleshooting write-ups and progress.
 
 ## About me
 
-Computer engineering student (graduating summer 2028) with a background in operations leadership, re-entering IT with a focus on running and fixing systems rather than writing application code. I previously passed the AWS Solutions Architect Associate (2022) and covered Docker, Ansible, Prometheus and Grafana in earlier coursework. This repo is me rebuilding those skills properly, from the fundamentals up.
+Computer engineering student (graduating summer 2028) with a background in operations leadership, re-entering IT with a focus on running, automating and fixing systems rather than writing application code. This repo is me rebuilding my cloud and DevOps skills properly, from the fundamentals up.
 
-**Target roles:** Cloud Support, NOC, Cloud Operations
+**Target roles:** Cloud Support, NOC, Cloud Operations, Junior DevOps / Cloud Engineer
 
-**Goal:** be employable in cloud operations *before* I graduate, not after.
+**Goal:** be employable in cloud operations and DevOps *before* I graduate, not after.
+
+## Background
+
+I studied cloud and DevOps in 2022 and passed the AWS Solutions Architect Associate that year. That coursework covered:
+
+| Area | Tools |
+|---|---|
+| Cloud | AWS (Solutions Architect Associate, 2022) |
+| Containers | Docker |
+| Configuration management | Ansible |
+| Monitoring and observability | Prometheus, Grafana |
+
+The roadmap below builds on that: the same DevOps practices (automation, infrastructure as code, CI/CD, monitoring) run through every phase, now on current tooling and documented as I go.
 
 ## Roadmap
 
@@ -16,7 +29,7 @@ Computer engineering student (graduating summer 2028) with a background in opera
 |---|---|---|---|
 | [0. Fundamentals](phase-0-fundamentals/) | Linux, networking, troubleshooting, Bash and Git | Dec 2026 – Jan 2027 | 🟡 In progress |
 | [1. AWS SAA](phase-1-aws-saa/) | Solutions Architect Associate retake, hands-on labs | Jan – Mar 2027 | ⚪ Not started |
-| [2. Automation & IaC](phase-2-automation-iac/) | Python, Terraform, GitHub Actions, CloudWatch | Spring – Summer 2027 | ⚪ Not started |
+| [2. DevOps: Automation & IaC](phase-2-automation-iac/) | Python, Terraform, GitHub Actions CI/CD, Docker refresher, CloudWatch | Spring – Summer 2027 | ⚪ Not started |
 | [3. CloudOps](phase-3-cloudops/) | AWS CloudOps Engineer Associate | Fall 2027 – early 2028 | ⚪ Not started |
 
 See [PROGRESS.md](PROGRESS.md) for the running log.
@@ -29,7 +42,7 @@ See [PROGRESS.md](PROGRESS.md) for the running log.
 
 ## Portfolio projects (planned)
 
-Each of these will get its own repository with an architecture diagram and a "what broke and how I fixed it" section.
+Each one is a cloud build delivered with DevOps practices: infrastructure as code, CI/CD and monitoring. Each will get its own repository with an architecture diagram and a "what broke and how I fixed it" section.
 
 1. **Static site pipeline:** S3 + CloudFront + Route 53 + HTTPS, deployed by GitHub Actions on every push
 2. **Three-tier app with Terraform:** VPC, load balancer, auto scaling group and RDS, reproducible from scratch
