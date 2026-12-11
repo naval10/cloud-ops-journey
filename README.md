@@ -22,7 +22,7 @@ I studied cloud and DevOps in 2022 and passed the AWS Solutions Architect Associ
 | CI/CD | Jenkins |
 | Code quality | SonarQube |
 | Artifact management | Nexus |
-| Containers | Docker |
+| Containers and orchestration | Docker, Kubernetes |
 | Configuration management | Ansible |
 | Monitoring and observability | Prometheus, Grafana |
 
