@@ -16,7 +16,12 @@ I studied cloud and DevOps in 2022 and passed the AWS Solutions Architect Associ
 
 | Area | Tools |
 |---|---|
-| Cloud | AWS (Solutions Architect Associate, 2022) |
+| Cloud | AWS (Solutions Architect Associate, 2022), DevOps on cloud |
+| Linux and scripting | Linux, Bash scripting |
+| Version control | Git, GitHub |
+| CI/CD | Jenkins |
+| Code quality | SonarQube |
+| Artifact management | Nexus |
 | Containers | Docker |
 | Configuration management | Ansible |
 | Monitoring and observability | Prometheus, Grafana |
