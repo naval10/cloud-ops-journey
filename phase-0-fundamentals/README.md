@@ -1,0 +1,28 @@
+# Phase 0: Fundamentals
+
+**Timeline:** Dec 2026 – Jan 2027 (4 focused weeks) · **Status:** 🟡 In progress
+
+Support and operations interviews test Linux, networking and troubleshooting far more than cloud architecture, so this phase comes first. Every exercise runs on my own Ubuntu Server VM, not a browser sandbox.
+
+## Goals
+
+| Week | Block | Done when I can |
+|---|---|---|
+| 1 | Linux basics: files, permissions, processes, package managers | Navigate a server and read logs without searching |
+| 2 | Linux admin: systemd, users, logs, SSH hardening | Fix a stopped service and lock down SSH confidently |
+| 3 | Networking: TCP/IP, subnets, DNS, DHCP, HTTP, ports, firewalls | Explain what happens when a URL is typed, start to finish |
+| 4 | Troubleshooting + Bash: ping, dig, curl, ss, traceroute; scripting and Git | Work through "the site is down" methodically, and write a script that parses a log |
+
+## Resources
+
+- [Linux Upskill Challenge](https://linuxupskillchallenge.org/)
+- [OverTheWire: Bandit](https://overthewire.org/wargames/bandit/)
+- [Professor Messer Network+](https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/)
+- [Jeremy's IT Lab](https://www.youtube.com/@JeremysITLab)
+- [The Missing Semester of Your CS Education](https://missing.csail.mit.edu/)
+
+## Labs
+
+| # | Lab |
+|---|---|
+| 01 | [Ubuntu VM and SSH key authentication](labs/01-ubuntu-vm-ssh-keys.md) |
