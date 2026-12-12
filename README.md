@@ -44,6 +44,7 @@ See [PROGRESS.md](PROGRESS.md) for the running log.
 | # | Lab | Phase | What it covers |
 |---|---|---|---|
 | 01 | [Ubuntu VM and SSH key authentication](phase-0-fundamentals/labs/01-ubuntu-vm-ssh-keys.md) | 0 | VirtualBox home lab, bridged networking, debugging silent SSH key failures with `ssh -v` |
+| 02 | [Rebuilding the lab VM and a 200x network slowdown](phase-0-fundamentals/labs/02-vm-rebuild-network-troubleshooting.md) | 0 | VirtualBox install rollback, Hyper-V conflicts, isolating an IPv6 SLAAC issue on bridged Wi-Fi, NAT + port forwarding |
 
 ## Portfolio projects (planned)
 
@@ -56,4 +57,4 @@ Each one is a cloud build delivered with DevOps practices: infrastructure as cod
 ## Lab environment
 
 - Host: Windows 11, VirtualBox
-- Guest: Ubuntu Server (no GUI), bridged networking, managed over SSH
+- Guest: Ubuntu Server 26.04.1 (no GUI), NAT networking with SSH port forwarding, managed over SSH

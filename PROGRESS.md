@@ -4,6 +4,14 @@ Newest entries at the top. One entry per meaningful step: what I did, what broke
 
 ---
 
+## 2026-12-12 · Lab rebuilt, 200x network slowdown solved
+
+- Rebuilt the home lab from scratch on a new host (Dell Inspiron, 8 GB) with Ubuntu Server 26.04.1.
+- Fixed a VirtualBox install rollback (leftover `VBoxUSBMon` service, reboot pending) and turned off Hyper-V with `bcdedit`.
+- Traced a VM network running ~200x slower than the host to IPv6 router advertisements resetting the bridged Wi-Fi interface every 3 seconds. Switched to NAT and forwarded host port 2222 to SSH.
+- Snapshot taken. Write-up: [Rebuilding the lab VM and a 200x network slowdown](phase-0-fundamentals/labs/02-vm-rebuild-network-troubleshooting.md).
+- **Open:** SSH hardening on the new VM (disable password auth, no root login, ufw allowing only SSH).
+
 ## 2026-12-11 · Repo created
 
 - Set up this repo to track the path into cloud operations.

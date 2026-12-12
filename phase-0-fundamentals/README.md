@@ -26,3 +26,4 @@ Support and operations interviews test Linux, networking and troubleshooting far
 | # | Lab |
 |---|---|
 | 01 | [Ubuntu VM and SSH key authentication](labs/01-ubuntu-vm-ssh-keys.md) |
+| 02 | [Rebuilding the lab VM and a 200x network slowdown](labs/02-vm-rebuild-network-troubleshooting.md) |
