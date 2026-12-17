@@ -21,6 +21,10 @@ Support and operations interviews test Linux, networking and troubleshooting far
 - [Jeremy's IT Lab](https://www.youtube.com/@JeremysITLab)
 - [The Missing Semester of Your CS Education](https://missing.csail.mit.edu/)
 
+## Reference
+
+- [Linux command reference](linux-commands.md): commands organised by task, with my own notes
+
 ## Labs
 
 | # | Lab |
