@@ -81,6 +81,28 @@ So a filename is just a pointer, stored in a directory, to an inode.
 | `df -i` | Inode usage per filesystem |
 | `find <dir> -inum <n>` | Find every name pointing at an inode |
 
+### `stat`: everything the inode knows about a file
+
+| Command | What it does |
+| --- | --- |
+| `stat <file>` | Full metadata: size, blocks, inode, links, permissions, owner, timestamps |
+| `stat -c '%a %U:%G %n' <file>` | Just octal permissions, owner:group and name, e.g. `600 val:val authorized_keys` |
+| `stat -c '%y' <file>` | Last modified time only |
+| `stat -L <symlink>` | Follow a symlink and show the target's metadata |
+| `stat -f <path>` | Filesystem info (type, free blocks, free inodes) instead of the file |
+
+**The three timestamps:**
+
+- **Access** (atime): last time the contents were read
+- **Modify** (mtime): last time the contents changed
+- **Change** (ctime): last time the *inode* changed, such as permissions, owner or link count. Not creation time
+- **Birth**: creation time, shown only where the filesystem records it
+
+**Where `stat` solves a ticket.** SSH ignores a key and you suspect permissions:
+`stat -c '%a %U' ~/.ssh ~/.ssh/authorized_keys` answers it in one line (want
+`700` and `600`, owned by you). Easier to read than `ls -l`, and it gives the
+octal number directly.
+
 ### Hard links
 
 A second directory entry pointing at the same inode number. There is **no
