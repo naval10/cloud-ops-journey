@@ -4,6 +4,14 @@ Newest entries at the top. One entry per meaningful step: what I did, what broke
 
 ---
 
+## 2026-12-22 · Group-based access control lab
+
+- Built a shared `/srv/chemistry` directory with three user roles: group admin, member and outsider.
+- Tested permanent membership against temporary access with a group password and `newgrp`.
+- Found the collaboration gap: members couldn't edit each other's files. Fix is setgid + `umask 002`, with the sticky bit to stop cross-deletes.
+- Write-up: [Shared directory with group-based access control](phase-0-fundamentals/labs/03-group-based-access-control.md).
+- **Next:** run the Part 2 tests and paste the output; redo outsider access with ACLs.
+
 ## 2026-12-12 · Lab rebuilt, 200x network slowdown solved
 
 - Rebuilt the home lab from scratch on a new host (Dell Inspiron, 8 GB) with Ubuntu Server 26.04.1.

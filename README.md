@@ -45,6 +45,7 @@ See [PROGRESS.md](PROGRESS.md) for the running log.
 |---|---|---|---|
 | 01 | [Ubuntu VM and SSH key authentication](phase-0-fundamentals/labs/01-ubuntu-vm-ssh-keys.md) | 0 | VirtualBox home lab, bridged networking, debugging silent SSH key failures with `ssh -v` |
 | 02 | [Rebuilding the lab VM and a 200x network slowdown](phase-0-fundamentals/labs/02-vm-rebuild-network-troubleshooting.md) | 0 | VirtualBox install rollback, Hyper-V conflicts, isolating an IPv6 SLAAC issue on bridged Wi-Fi, NAT + port forwarding |
+| 03 | [Shared directory with group-based access control](phase-0-fundamentals/labs/03-group-based-access-control.md) | 0 | Users and groups, `gpasswd`, group passwords and `newgrp`, setgid and sticky bits for real collaboration |
 
 ## Portfolio projects (planned)
 
