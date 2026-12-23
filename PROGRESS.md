@@ -4,6 +4,14 @@ Newest entries at the top. One entry per meaningful step: what I did, what broke
 
 ---
 
+## 2026-12-22 · setuid lab
+
+- Wrote a minimal setuid C program that lets one user list another user's private directory, and nothing else.
+- Fixed two flaws in the first draft: the private directory had been loosened to `751` (which let files be read directly), and privileges were dropped too late with a reversible `seteuid`.
+- Compared setuid with ACLs, `sudo` rules and shared groups.
+- Write-up: [Delegating access with a setuid binary](phase-0-fundamentals/labs/04-setuid/).
+- **Next:** run it on my own VM and paste the output.
+
 ## 2026-12-22 · Group-based access control lab
 
 - Built a shared `/srv/chemistry` directory with three user roles: group admin, member and outsider.
