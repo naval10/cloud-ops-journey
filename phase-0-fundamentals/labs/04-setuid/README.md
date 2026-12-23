@@ -72,7 +72,7 @@ ls -l /srv/setuid/bin/ls_private      # -rwsr-xr-x 1 ryan ryan ...
 
 ## Results
 
-Tested on Ubuntu with throwaway users standing in for Ryan and Nicole:
+Tested on Ubuntu with throwaway users standing in for Ryan and Nicole (names and UIDs relabelled to match this write-up):
 
 ```text
 $ ls -ld /srv/setuid/private
