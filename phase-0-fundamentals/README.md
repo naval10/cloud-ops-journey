@@ -33,3 +33,4 @@ Support and operations interviews test Linux, networking and troubleshooting far
 | 02 | [Rebuilding the lab VM and a 200x network slowdown](labs/02-vm-rebuild-network-troubleshooting.md) |
 | 03 | [Shared directory with group-based access control](labs/03-group-based-access-control.md) |
 | 04 | [Delegating access with a setuid binary](labs/04-setuid/) |
+| 05 | [Does SetUID need a root-owned program?](labs/05-setuid-ownership-and-execute-permission.md) |

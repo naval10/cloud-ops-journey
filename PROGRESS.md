@@ -4,6 +4,14 @@ Newest entries at the top. One entry per meaningful step: what I did, what broke
 
 ---
 
+## 2026-12-28 · SetUID ownership and permissions lab
+
+- Showed that SetUID doesn't need root: a program owned by Ryan ran with Ryan's UID (1004) when Brenda launched it, confirmed with `id ryan`.
+- Saw `chown` silently clear the SetUID bit, and tested modes `4755`, `4700` and `4705` to separate permission to launch from the identity after launch.
+- Found a security problem in the starting state: a root-owned SetUID program that Ryan's group could write to.
+- Write-up: [Does SetUID need a root-owned program?](phase-0-fundamentals/labs/05-setuid-ownership-and-execute-permission.md).
+- **Next:** check Brenda's groups, predict what mode `4710` does for her, then test it.
+
 ## 2026-12-22 · setuid lab
 
 - Wrote a minimal setuid C program that lets one user list another user's private directory, and nothing else.
