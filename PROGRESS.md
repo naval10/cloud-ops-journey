@@ -10,9 +10,9 @@ Newest entries at the top. One entry per meaningful step: what I did, what broke
 - That test wasn't conclusive, because Nicole is already in `chemistry`. Repeated it as a user outside the group: the files were listed with SetGID on and refused with it off.
 - The repeat failed at first because the program and directory still belonged to the group `ryan`. `stat` showed the cause.
 - Tested the sticky bit: Nicole couldn't delete Ryan's file from a `1777` directory, and could once the bit was removed.
-- Added notes on SetGID directories, which still need a hands-on test.
+- Tested SetGID on a directory: a new file took the group `chemistry` with the bit on, and Nicole's own group with it off.
 - Write-up: [Linux special permissions](phase-0-fundamentals/labs/04-setuid-ownership-and-execute-permission.md).
-- **Next:** test SetGID on a directory.
+- **Next:** check that new subdirectories inherit SetGID, and test mode `4710` with Brenda.
 
 ## 2026-12-28 · SetUID ownership and permissions lab
 

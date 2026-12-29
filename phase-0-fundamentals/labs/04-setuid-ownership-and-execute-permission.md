@@ -19,8 +19,8 @@ Linux has three special permission bits. This lab takes a small C program, chang
 |---|---|
 | SetUID ownership and execute permission (Experiments 1 to 4) | Tested |
 | SetGID on a program (Experiments 5 to 7) | Tested, including with a user outside the group |
-| SetGID on a directory | Explained, not tested in this lab |
-| Sticky bit (Experiment 8) | Tested: delete refused with the bit on, allowed with it off |
+| SetGID on a directory (Experiment 8) | Tested for new files, not yet for new subdirectories |
+| Sticky bit (Experiment 9) | Tested: delete refused with the bit on, allowed with it off |
 
 ## Lab layout
 
@@ -256,6 +256,29 @@ sudo chmod 2770 /srv/shared     # drwxrws---
 - New subdirectories normally get the SetGID bit too, so the behaviour carries on down the tree.
 - It sets the *group*, not the group's *permissions*. Whether teammates can edit a new file still depends on `umask`, as [Lab 03](03-group-based-access-control.md) explains.
 
+### 8. Testing SetGID on a directory
+
+Nicole creates one file with SetGID on and one with it off:
+
+```bash
+sudo mkdir /srv/sgidtest
+sudo chgrp chemistry /srv/sgidtest
+sudo chmod 2770 /srv/sgidtest
+sudo -u nicole touch /srv/sgidtest/with.txt       # SetGID on
+sudo chmod g-s /srv/sgidtest
+sudo -u nicole touch /srv/sgidtest/without.txt    # SetGID off
+sudo ls -l /srv/sgidtest
+```
+
+```text
+-rw-r--r-- 1 nicole chemistry 0 Dec 29 11:52 with.txt
+-rw-r--r-- 1 nicole nicole    0 Dec 29 11:52 without.txt
+```
+
+With SetGID on, the new file took the directory's group. With it off, it took Nicole's own group. Turning the bit off didn't change `with.txt`, because the group is set when a file is created.
+
+Both files are `-rw-r--r--`, so other `chemistry` members can read `with.txt` but not edit it. SetGID chose the group, and the `umask` decided what that group may do.
+
 ## The sticky bit
 
 Deleting a file is a change to the **directory**, not to the file. In a shared directory without the sticky bit, anyone with write and execute permission on the directory can delete other people's files.
@@ -272,7 +295,7 @@ With the sticky bit on, only these can delete or rename an entry:
 
 Being in the directory's group isn't enough. If Ryan creates `/srv/shared/report.txt`, Nicole shouldn't be able to delete it, even though she can write to the directory. `/tmp` is the everyday example.
 
-### 8. Testing the sticky bit
+### 9. Testing the sticky bit
 
 Ryan creates a file in a root-owned shared directory, and Nicole tries to delete it with the sticky bit on, then off:
 
@@ -370,5 +393,5 @@ findmnt -T /srv/setuid/ls_private -o TARGET,OPTIONS   # look for nosuid
 
 ## Open items
 
-- [ ] **Test SetGID on a directory.** Create a file and a subdirectory under `2770`, then check their group and mode with `ls -l`.
+- [ ] Create a **subdirectory** inside a `2770` directory and check with `ls -ld` that it gets both the group and the SetGID bit.
 - [ ] Run `id brenda` and check whether she is in the `ryan` group. Predict what mode `4710` does when she runs the program, then set it and test.
