@@ -18,9 +18,9 @@ Linux has three special permission bits. This lab takes a small C program, chang
 | Topic | Status |
 |---|---|
 | SetUID ownership and execute permission (Experiments 1 to 4) | Tested |
-| SetGID on a program (Experiments 5 and 6) | Tested, but doesn't yet prove SetGID was *needed* |
+| SetGID on a program (Experiments 5 to 7) | Tested, including with a user outside the group |
 | SetGID on a directory | Explained, not tested in this lab |
-| Sticky bit (Experiment 7) | Tested: delete refused with the bit on, allowed with it off |
+| Sticky bit (Experiment 8) | Tested: delete refused with the bit on, allowed with it off |
 
 ## Lab layout
 
@@ -125,7 +125,7 @@ $ id ryan
 uid=1004(ryan) gid=1004(ryan) groups=1004(ryan),1005(Chemistry)
 ```
 
-So Brenda launched the program, but it ran as Ryan. No root ownership was involved.
+So Brenda launched the program, but it ran as Ryan. No root ownership was involved. (A later `getent group` shows the group's name as lowercase `chemistry`, so that's the spelling used below.)
 
 ### 3. Removing execute permission for others
 
@@ -178,7 +178,7 @@ sudo chmod 750 /srv/setuid/private          # drwxr-x--- 2 ryan chemistry
 
 Nicole ran the program again and it listed the files.
 
-> **What this doesn't prove:** Nicole was already in `chemistry`, so her own membership was enough to open the directory. The program would have worked for her without SetGID, and so would a plain `ls /srv/setuid/private`. A real test needs someone **outside** `chemistry` who is still allowed to launch the program. That's the first open item.
+> **What this doesn't prove:** Nicole was already in `chemistry`, so her own membership was enough to open the directory. The program would have worked for her without SetGID, and so would a plain `ls /srv/setuid/private`. A real test needs someone **outside** `chemistry` who is still allowed to launch the program. Experiment 7 does that.
 
 ### 6. SetGID doesn't decide who can launch
 
@@ -191,6 +191,58 @@ With the program still at `2750`:
 | Valentine | Others | `---` | `Permission denied` |
 
 Valentine's result fits an account that isn't in `chemistry`. SetGID would have given the program the `chemistry` group, but only after a launch that was never allowed. It's the same rule as SetUID in Experiment 3.
+
+### 7. Proving SetGID makes the difference
+
+This time Valentine runs the program. Valentine isn't in `chemistry`:
+
+```text
+$ getent group | grep -i chemistry
+chemistry:x:1005:nicole,ryan
+$ id
+uid=1000(valentine) gid=1000(valentine) groups=1000(valentine),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),101(lxd)
+```
+
+**First try: refused with SetGID on and with it off.** `stat` showed why:
+
+```text
+-rwxr-sr-x 2755 ryan:ryan /srv/setuid/ls_private
+drwx------ 700 ryan:ryan /srv/setuid/private
+```
+
+The program's group was `ryan`, so SetGID was handing out the wrong group. The directory was also `700`, which gives no group any access.
+
+**Second try: fix the group and mode, then change only the SetGID bit.**
+
+```bash
+sudo chgrp chemistry /srv/setuid/ls_private /srv/setuid/private
+sudo chmod 750 /srv/setuid/private
+sudo chmod 2755 /srv/setuid/ls_private      # after chgrp, which can clear SetGID
+/srv/setuid/ls_private                      # SetGID on
+sudo chmod g-s /srv/setuid/ls_private
+/srv/setuid/ls_private                      # SetGID off
+```
+
+With SetGID on (`-rwxr-sr-x 2755 ryan:chemistry`):
+
+```text
+Running with effective UID: 1000
+Contents of /srv/setuid/private:
+  ..
+  supersecretfile2.txt
+  supersecretfile3.txt
+  supersecretfile.txt
+  .
+```
+
+With SetGID off:
+
+```text
+Running with effective UID: 1000
+Cannot open directory: Permission denied
+```
+
+Same user, same program, same directory. Only the SetGID bit changed, so the `chemistry` group it lent the program is what opened the directory. The effective UID stayed 1000 both times, which confirms that SetGID changes the group and not the user.
 
 ## SetGID on a directory
 
@@ -220,7 +272,7 @@ With the sticky bit on, only these can delete or rename an entry:
 
 Being in the directory's group isn't enough. If Ryan creates `/srv/shared/report.txt`, Nicole shouldn't be able to delete it, even though she can write to the directory. `/tmp` is the everyday example.
 
-### 7. Testing the sticky bit
+### 8. Testing the sticky bit
 
 Ryan creates a file in a root-owned shared directory, and Nicole tries to delete it with the sticky bit on, then off:
 
@@ -271,7 +323,7 @@ Nicole could write to the directory both times. Only the sticky bit changed, so 
 
 `4705` is the odd one. Linux picks **one** class per user: owner, then group, then others. A member of the owning group gets the group bits (`---`) and is refused. It doesn't fall through to "others".
 
-I tested `4700`, `4705`, `4755` and `2750`. The `4710` row comes from the rules above, and its test is in the open items.
+I tested `4700`, `4705`, `4755`, `2750` and `0755`. The `4710` row comes from the rules above, and its test is in the open items.
 
 ## The SetUID bit vs the `setuid()` call
 
@@ -310,14 +362,13 @@ findmnt -T /srv/setuid/ls_private -o TARGET,OPTIONS   # look for nosuid
 - SetUID means "run as the owner", not "run as root".
 - SetGID means "run with the program's group". The user stays the same.
 - Three separate questions: may this user launch it, which identity does it get, and does the target allow that identity?
-- A test that passes can still prove nothing. Nicole's run worked, but it would have worked without SetGID.
+- A test that passes can still prove nothing. Nicole's run worked, but it would have worked without SetGID. Changing one thing at a time, as a user outside the group, is what settled it.
+- When SetGID seems to do nothing, check *which* group the program has and what the target allows that group.
 - The sticky bit protects files from other people who can write to the same directory.
 - `chown` can switch SetUID off without any warning.
 - Prove a UID with `id` instead of assuming whose it is.
 
 ## Open items
 
-- [ ] **Prove SetGID matters.** First add a line to the program that prints `getegid()`. Then pick a user who isn't in `chemistry` (check with `id`) and run it as them twice. With mode `2755` it should list the files. With mode `0755` it should be refused. Only the SetGID bit changes between the two runs.
 - [ ] **Test SetGID on a directory.** Create a file and a subdirectory under `2770`, then check their group and mode with `ls -l`.
-- [ ] Check the group's exact name with `getent group`. Group names are case-sensitive, and `id ryan` above shows `Chemistry`, not `chemistry`.
 - [ ] Run `id brenda` and check whether she is in the `ryan` group. Predict what mode `4710` does when she runs the program, then set it and test.
