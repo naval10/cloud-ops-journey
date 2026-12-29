@@ -4,12 +4,23 @@ Newest entries at the top. One entry per meaningful step: what I did, what broke
 
 ---
 
+## 2026-12-29 · Lab 04 extended to SetGID and the sticky bit
+
+- Ran the program with SetGID (`2750`, group `chemistry`): Nicole could launch it, but `private/` refused her until its group and mode allowed `chemistry`.
+- That test wasn't conclusive, because Nicole is already in `chemistry`. Repeated it as a user outside the group: the files were listed with SetGID on and refused with it off.
+- The repeat failed at first because the program and directory still belonged to the group `ryan`. `stat` showed the cause.
+- Tested the sticky bit: Nicole couldn't delete Ryan's file from a `1777` directory, and could once the bit was removed.
+- Tested SetGID on a directory: a new file took the group `chemistry` with the bit on, and Nicole's own group with it off.
+- Found that SetGID alone isn't enough for teamwork: Ryan could edit Nicole's file once it was created with `umask 0002` instead of `0022`.
+- Write-up: [Linux special permissions](phase-0-fundamentals/labs/04-setuid-ownership-and-execute-permission.md).
+- **Next:** check that new subdirectories inherit SetGID, and test mode `4710` with Brenda.
+
 ## 2026-12-28 · SetUID ownership and permissions lab
 
 - Showed that SetUID doesn't need root: a program owned by Ryan ran with Ryan's UID (1004) when Brenda launched it, confirmed with `id ryan`.
 - Saw `chown` silently clear the SetUID bit, and tested modes `4755`, `4700` and `4705` to separate permission to launch from the identity after launch.
 - Found a security problem in the starting state: a root-owned SetUID program that Ryan's group could write to.
-- Write-up: [Does SetUID need a root-owned program?](phase-0-fundamentals/labs/05-setuid-ownership-and-execute-permission.md).
+- Write-up: [Linux special permissions](phase-0-fundamentals/labs/04-setuid-ownership-and-execute-permission.md).
 - **Next:** check Brenda's groups, predict what mode `4710` does for her, then test it.
 
 ## 2026-12-22 · setuid lab

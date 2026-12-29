@@ -46,8 +46,8 @@ See [PROGRESS.md](PROGRESS.md) for the running log.
 | 01 | [Ubuntu VM and SSH key authentication](phase-0-fundamentals/labs/01-ubuntu-vm-ssh-keys.md) | 0 | VirtualBox home lab, bridged networking, debugging silent SSH key failures with `ssh -v` |
 | 02 | [Rebuilding the lab VM and a 200x network slowdown](phase-0-fundamentals/labs/02-vm-rebuild-network-troubleshooting.md) | 0 | VirtualBox install rollback, Hyper-V conflicts, isolating an IPv6 SLAAC issue on bridged Wi-Fi, NAT + port forwarding |
 | 03 | [Shared directory with group-based access control](phase-0-fundamentals/labs/03-group-based-access-control.md) | 0 | Users and groups, `gpasswd`, group passwords and `newgrp`, setgid and sticky bits for real collaboration |
-| 04 | [Delegating access with a setuid binary](phase-0-fundamentals/labs/04-setuid/) | 0 | Real vs effective UID, a minimal setuid C program, permanent privilege dropping, ACL and sudo alternatives |
-| 05 | [Does SetUID need a root-owned program?](phase-0-fundamentals/labs/05-setuid-ownership-and-execute-permission.md) | 0 | Changing a SetUID program's owner and mode step by step, `chown` clearing the bit, launch permission vs effective UID |
+| 04 | [Linux special permissions: SetUID, SetGID and the sticky bit](phase-0-fundamentals/labs/04-setuid-ownership-and-execute-permission.md) | 0 | Changing a program's owner, group and mode step by step, launch permission vs effective identity, `chown` clearing SetUID, SetGID and sticky directories |
+| 04 (companion) | [Delegating access with a setuid binary](phase-0-fundamentals/labs/04-setuid/) | 0 | Real vs effective UID, a minimal setuid C program, permanent privilege dropping, ACL and sudo alternatives |
 
 ## Portfolio projects (planned)
 
