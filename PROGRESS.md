@@ -11,6 +11,7 @@ Newest entries at the top. One entry per meaningful step: what I did, what broke
 - The repeat failed at first because the program and directory still belonged to the group `ryan`. `stat` showed the cause.
 - Tested the sticky bit: Nicole couldn't delete Ryan's file from a `1777` directory, and could once the bit was removed.
 - Tested SetGID on a directory: a new file took the group `chemistry` with the bit on, and Nicole's own group with it off.
+- Found that SetGID alone isn't enough for teamwork: Ryan could edit Nicole's file once it was created with `umask 0002` instead of `0022`.
 - Write-up: [Linux special permissions](phase-0-fundamentals/labs/04-setuid-ownership-and-execute-permission.md).
 - **Next:** check that new subdirectories inherit SetGID, and test mode `4710` with Brenda.
 

@@ -279,6 +279,26 @@ With SetGID on, the new file took the directory's group. With it off, it took Ni
 
 Both files are `-rw-r--r--`, so other `chemistry` members can read `with.txt` but not edit it. SetGID chose the group, and the `umask` decided what that group may do.
 
+**Follow-up: making the file editable by the group.** I turned SetGID back on and had Nicole create a file with `umask 0002`:
+
+```bash
+sudo chmod 2770 /srv/sgidtest
+sudo -u nicole sh -c 'umask; umask 0002; touch /srv/sgidtest/team.txt'
+sudo ls -l /srv/sgidtest/team.txt
+sudo -u ryan sh -c 'echo "edited by ryan" >> /srv/sgidtest/team.txt'
+sudo cat /srv/sgidtest/team.txt
+```
+
+```text
+0022
+-rw-rw-r-- 1 nicole chemistry 0 Dec 29 11:56 /srv/sgidtest/team.txt
+edited by ryan
+```
+
+The first line is the `umask` Nicole's command started with. `0022` removes group write, which explains why `with.txt` was read-only for the group. With `0002`, the new file was group-writable, and Ryan could edit it as a member of `chemistry`.
+
+So a shared folder needs both: SetGID for the right group, and a `umask` that leaves group write on.
+
 ## The sticky bit
 
 Deleting a file is a change to the **directory**, not to the file. In a shared directory without the sticky bit, anyone with write and execute permission on the directory can delete other people's files.
@@ -387,6 +407,7 @@ findmnt -T /srv/setuid/ls_private -o TARGET,OPTIONS   # look for nosuid
 - Three separate questions: may this user launch it, which identity does it get, and does the target allow that identity?
 - A test that passes can still prove nothing. Nicole's run worked, but it would have worked without SetGID. Changing one thing at a time, as a user outside the group, is what settled it.
 - When SetGID seems to do nothing, check *which* group the program has and what the target allows that group.
+- For a shared folder, SetGID sets the group and `umask` decides whether that group can write. You need both.
 - The sticky bit protects files from other people who can write to the same directory.
 - `chown` can switch SetUID off without any warning.
 - Prove a UID with `id` instead of assuming whose it is.
