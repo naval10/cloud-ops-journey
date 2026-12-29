@@ -1,4 +1,4 @@
-# Lab 04: Delegating Access with a setuid Binary
+# Lab 04 (companion): Delegating Access with a setuid Binary
 
 **Date:** 2026-12-22 · **Phase:** 0 (Fundamentals)
 
@@ -6,7 +6,7 @@ Ryan has a private directory. Nicole needs to list what's in it, but she has no 
 
 **Covers:** setuid bit, real vs effective vs saved UID, `opendir`/`readdir`, permanent privilege dropping with `setresuid`, why setuid *scripts* are dangerous, and alternatives (ACLs, `sudo` rules, groups)
 
-**Source:** [`ls_private.c`](ls_private.c)
+**Source:** [`ls_private.c`](ls_private.c) · **Main lab:** [Linux special permissions](../04-setuid-ownership-and-execute-permission.md)
 
 ## How setuid works
 

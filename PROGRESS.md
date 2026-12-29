@@ -4,12 +4,20 @@ Newest entries at the top. One entry per meaningful step: what I did, what broke
 
 ---
 
+## 2026-12-29 · Lab 04 extended to SetGID and the sticky bit
+
+- Ran the program with SetGID (`2750`, group `chemistry`): Nicole could launch it, but `private/` refused her until its group and mode allowed `chemistry`.
+- Learned that my SetGID test wasn't conclusive: Nicole is already in `chemistry`, so it would have worked without the bit.
+- Added notes on SetGID directories and the sticky bit. Both still need a hands-on test.
+- Write-up: [Linux special permissions](phase-0-fundamentals/labs/04-setuid-ownership-and-execute-permission.md).
+- **Next:** repeat the SetGID test with a user outside `chemistry`, then test the sticky bit.
+
 ## 2026-12-28 · SetUID ownership and permissions lab
 
 - Showed that SetUID doesn't need root: a program owned by Ryan ran with Ryan's UID (1004) when Brenda launched it, confirmed with `id ryan`.
 - Saw `chown` silently clear the SetUID bit, and tested modes `4755`, `4700` and `4705` to separate permission to launch from the identity after launch.
 - Found a security problem in the starting state: a root-owned SetUID program that Ryan's group could write to.
-- Write-up: [Does SetUID need a root-owned program?](phase-0-fundamentals/labs/05-setuid-ownership-and-execute-permission.md).
+- Write-up: [Linux special permissions](phase-0-fundamentals/labs/04-setuid-ownership-and-execute-permission.md).
 - **Next:** check Brenda's groups, predict what mode `4710` does for her, then test it.
 
 ## 2026-12-22 · setuid lab
