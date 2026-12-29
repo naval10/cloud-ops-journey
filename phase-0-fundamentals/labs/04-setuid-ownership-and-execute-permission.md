@@ -20,7 +20,7 @@ Linux has three special permission bits. This lab takes a small C program, chang
 | SetUID ownership and execute permission (Experiments 1 to 4) | Tested |
 | SetGID on a program (Experiments 5 and 6) | Tested, but doesn't yet prove SetGID was *needed* |
 | SetGID on a directory | Explained, not tested in this lab |
-| Sticky bit | Explained, not tested in this lab |
+| Sticky bit (Experiment 7) | Tested: delete refused with the bit on, allowed with it off |
 
 ## Lab layout
 
@@ -220,7 +220,31 @@ With the sticky bit on, only these can delete or rename an entry:
 
 Being in the directory's group isn't enough. If Ryan creates `/srv/shared/report.txt`, Nicole shouldn't be able to delete it, even though she can write to the directory. `/tmp` is the everyday example.
 
-I haven't run a sticky bit experiment yet, so this section describes expected behaviour, not a result.
+### 7. Testing the sticky bit
+
+Ryan creates a file in a root-owned shared directory, and Nicole tries to delete it with the sticky bit on, then off:
+
+```bash
+sudo mkdir /srv/stickytest
+sudo chmod 1777 /srv/stickytest
+sudo -u ryan touch /srv/stickytest/report.txt
+sudo -u nicole rm -f /srv/stickytest/report.txt    # sticky bit on
+sudo chmod -t /srv/stickytest
+sudo -u nicole rm -f /srv/stickytest/report.txt    # sticky bit off
+```
+
+The whole run printed one error:
+
+```text
+rm: cannot remove '/srv/stickytest/report.txt': Operation not permitted
+```
+
+| Sticky bit | Nicole deletes Ryan's file |
+|---|---|
+| On (`1777`) | Refused |
+| Off (`0777`) | Worked. `rm` printed no error |
+
+Nicole could write to the directory both times. Only the sticky bit changed, so the sticky bit is what stopped her.
 
 > **`chmod` detail:** on a directory, GNU `chmod` keeps an existing SetGID bit when given an ordinary numeric mode. Running `chmod 1777` on a directory that was `2770` gives `drwxrwsrwt`, not `drwxrwxrwt`. Use `chmod g-s` to clear it, and check with `ls -ld`.
 
@@ -287,13 +311,13 @@ findmnt -T /srv/setuid/ls_private -o TARGET,OPTIONS   # look for nosuid
 - SetGID means "run with the program's group". The user stays the same.
 - Three separate questions: may this user launch it, which identity does it get, and does the target allow that identity?
 - A test that passes can still prove nothing. Nicole's run worked, but it would have worked without SetGID.
+- The sticky bit protects files from other people who can write to the same directory.
 - `chown` can switch SetUID off without any warning.
 - Prove a UID with `id` instead of assuming whose it is.
 
 ## Open items
 
 - [ ] **Prove SetGID matters.** First add a line to the program that prints `getegid()`. Then pick a user who isn't in `chemistry` (check with `id`) and run it as them twice. With mode `2755` it should list the files. With mode `0755` it should be refused. Only the SetGID bit changes between the two runs.
-- [ ] **Test the sticky bit.** Ryan creates a file in a shared directory with mode `1777`, and Nicole tries to delete it (expect a refusal). Remove the bit with `chmod -t` and try again (expect it to work).
 - [ ] **Test SetGID on a directory.** Create a file and a subdirectory under `2770`, then check their group and mode with `ls -l`.
 - [ ] Check the group's exact name with `getent group`. Group names are case-sensitive, and `id ryan` above shows `Chemistry`, not `chemistry`.
 - [ ] Run `id brenda` and check whether she is in the `ryan` group. Predict what mode `4710` does when she runs the program, then set it and test.

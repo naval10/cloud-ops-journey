@@ -8,9 +8,10 @@ Newest entries at the top. One entry per meaningful step: what I did, what broke
 
 - Ran the program with SetGID (`2750`, group `chemistry`): Nicole could launch it, but `private/` refused her until its group and mode allowed `chemistry`.
 - Learned that my SetGID test wasn't conclusive: Nicole is already in `chemistry`, so it would have worked without the bit.
-- Added notes on SetGID directories and the sticky bit. Both still need a hands-on test.
+- Tested the sticky bit: Nicole couldn't delete Ryan's file from a `1777` directory, and could once the bit was removed.
+- Added notes on SetGID directories, which still need a hands-on test.
 - Write-up: [Linux special permissions](phase-0-fundamentals/labs/04-setuid-ownership-and-execute-permission.md).
-- **Next:** repeat the SetGID test with a user outside `chemistry`, then test the sticky bit.
+- **Next:** repeat the SetGID test with a user outside `chemistry`, then test SetGID on a directory.
 
 ## 2026-12-28 · SetUID ownership and permissions lab
 
